@@ -63,6 +63,26 @@ h2{font:700 20px/1.2 "Exo 2",sans-serif;margin:36px 0 12px}
 .logo img{max-width:100%;max-height:44px;object-fit:contain}
 .logo b{font:800 17px/1.1 "Exo 2",sans-serif;letter-spacing:-.2px}
 .logo span{font-size:12px;color:#5b6178}
+.logo .mono{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 15px "Exo 2",sans-serif;color:#fff;background:linear-gradient(135deg,#0fa9b5,#7e3fa0)}
+.marq{overflow:hidden;margin:26px -18px 0;padding:14px 0;border-block:1px solid var(--line);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq p{margin:0 0 10px;text-align:center;font-size:12px;color:var(--mute)}
+.track{display:flex;gap:34px;width:max-content;animation:slide 32s linear infinite;align-items:center}
+.track span{font:700 15px "Exo 2",sans-serif;color:#d9d7f5;white-space:nowrap;opacity:.85}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stat{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font:800 26px/1 "Exo 2",sans-serif;background:linear-gradient(90deg,#3fd9e3,#b98ae0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--mute)}
+.tq{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+.tq::-webkit-scrollbar{display:none}
+.t{flex:0 0 86%;scroll-snap-align:center;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.t q{font-size:16px;line-height:1.5;quotes:"\201C" "\201D"}
+.t .who{display:flex;gap:10px;align-items:center;margin-top:auto}
+.t img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#1a1942;flex:none}
+.t .who b{display:block;font-size:14px}.t .who span{font-size:12px;color:var(--mute)}
+.t em{font-style:normal;font-size:13px;color:#3fd9e3;font-weight:600}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips a{font-size:14px;padding:9px 13px;border-radius:99px;border:1px solid var(--line);text-decoration:none}
 .chips a:hover{border-color:var(--vio)}
@@ -97,12 +117,23 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
     </div>
   </div>
 
+  <div class="marq" aria-label="Clients"><p>Trusted by founders and teams across the US &amp; UK</p><div class="track" id="track"></div></div>
+
   <h2 id="book">Book a call with SopnoTec</h2>
   <div class="cal"><div class="calendly-inline-widget" id="calw" data-url="https://calendly.com/ab-sopnotec/30min?hide_gdpr_banner=1&amp;primary_color=12bfcb"></div></div>
   <p class="calnote">Calendar not loading? <a href="https://calendly.com/ab-sopnotec/30min">Open calendly.com/ab-sopnotec/30min</a></p>
 
   <h2>Teams we’ve worked with</h2>
   <div class="logos" id="logos"></div>
+
+  <h2>What our clients say</h2>
+  <div class="tq" id="tq"></div>
+  <div class="stats">
+    <div class="stat"><b>$50K</b><span>annual savings for a 7-figure portfolio</span></div>
+    <div class="stat"><b>40%</b><span>less reporting time for accounting firms</span></div>
+    <div class="stat"><b>25%</b><span>higher conversions for GroundScapes</span></div>
+    <div class="stat"><b>24/7</b><span>support across 12 time zones</span></div>
+  </div>
 
   <h2>What we do</h2>
   <div class="chips" id="svc"></div>
@@ -141,13 +172,23 @@ const CONFIG={
 };
 const CLIENTS=[
   ["Dalrada Technology Group","US · Technology","https://dalrada.com/wp-content/uploads/2025/10/DTG-logo-final-transparent-1000.png","https://dalrada.com"],
-  ["SmartHealth+","US · Employee benefits","","https://smarthealthplus.org"],
   ["Squarefoot Apartments","UK · Property","https://squarefootapartments.co.uk/wp-content/uploads/2018/09/squarefoot-apartments-bradford-logo.png","https://squarefootapartments.co.uk"],
-  ["HCIactive","US · Health & insurance","https://static.wixstatic.com/media/a212ff_e9fc8bd15ca64fac8d3de1531c1928bb~mv2.png/v1/fill/w_390,h_112,al_c,q_85/HCIactive-CMYK-logo.png","https://www.hciactive.com"],
-  ["TopHVAC","US & UK · HVAC","",""],
-  ["Green Guard Services","US · Home services","",""],
+  ["HCIactive","US · Health & insurance","https://static.wixstatic.com/media/a212ff_e9fc8bd15ca64fac8d3de1531c1928bb~mv2.png","https://www.hciactive.com"],
+  ["SmartHealth+","US · Employee benefits","",""],
+  ["Green Guard","US · GGMS & GGPA","",""],
+  ["Longevity Labs","US · Health & wellness","",""],
+  ["GroundScapes","US · Landscaping","",""],
+  ["The Good Life Bars","US · Hospitality","",""],
   ["Kitchen Guards","US · Home services","",""],
-  ["Good Life Bars","US · Food & beverage","",""]
+  ["TopHVAC","US & UK · HVAC","",""],
+  ["Soluorient","US · Accounting","",""],
+  ["PUZZLE X","Global · Frontier tech","",""]
+];
+const TESTI=[
+  ["SopnoTec managed my 7-figure portfolio (Green Guard, Longevity Labs, etc.) like a maestro.","Nathan Leathers","Founder & CEO, GGMS & GGPA, Longevity Labs","t_nathan","$50K annual savings"],
+  ["SopnoTec isn’t just a support provider, it’s a strategic partner.","Zina Jarrahi Cinker, Ph.D","Founder & CEO, PUZZLE X · DG at MATTER","t_zina","Support across 12 time zones"],
+  ["SopnoTec’s impact on GroundScapes was transformative.","Lori Heimann","Founder & CEO, GroundScapes, The Good Life Bars","t_lori","25% higher conversions"],
+  ["Working with SopnoTec was a revelation.","Cynthia Diaz","Founder & CEO, Soluorient LLC","t_cynthia","40% less reporting time"]
 ];
 const S=[["CRM Setup","crm-setup-and-customization"],["Digital Marketing","digital-marketing"],["Meta & Google Ads","meta-and-google-ads-management"],["Campaign Management","campaign-management"],["Social Media & LinkedIn","social-media-and-linkedin-engagement"],["Cold Calling","cold-caller-call-support"],["Customer Service Reps","customer-service-representative"],["Live Chat Support","live-chat-support-specialist"],["Ticketing Desk","ticketing-desk-creation"],["Bookkeeping (QuickBooks)","accountant-for-bookkeeping-quickbooks"],["WordPress Development","wordpress-development"]];
 const I={linkedin:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',facebook:'<path d="M14 21v-8h3l.5-3H14V8.5c0-1 .4-1.5 1.5-1.5h2V4.2A20 20 0 0 0 15 4c-2.6 0-4 1.6-4 4.2V10H8v3h3v8"/>',instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>',x:'<path d="M4 4l16 16M20 4L4 20"/>',youtube:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>',tiktok:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 4.5"/>'};
@@ -159,11 +200,13 @@ if(CONFIG.event){$("event").textContent="Met us at "+CONFIG.event;$("event").hid
 $("wa").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi SopnoTec, we just met"+(CONFIG.event?" at "+CONFIG.event:"")+" — I'd like to know more.")}`;
 
 $("logos").innerHTML=CLIENTS.map(([n,t,img,url])=>{
-  const inner=(img?`<img src="${esc(img)}" alt="${esc(n)}" loading="lazy" referrerpolicy="no-referrer" data-n="${esc(n)}">`:`<b>${esc(n)}</b>`)+`<span>${esc(t)}</span>`;
+  const inner=(img?`<img src="${esc(img)}" alt="${esc(n)}" loading="lazy" referrerpolicy="no-referrer" data-n="${esc(n)}">`:`<span class="mono" aria-hidden="true">${esc(n.replace(/^The /,"").split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase())}</span><b>${esc(n)}</b>`)+`<span>${esc(t)}</span>`;
   return url?`<a class="logo" href="${esc(url)}" rel="noopener">${inner}</a>`:`<div class="logo">${inner}</div>`;
 }).join("");
 $("logos").querySelectorAll("img").forEach(im=>im.addEventListener("error",()=>{const b=document.createElement("b");b.textContent=im.dataset.n;im.replaceWith(b)}));
 
+const names=CLIENTS.map(c=>`<span>${esc(c[0])}</span>`).join("");$("track").innerHTML=names+names;
+$("tq").innerHTML=TESTI.map(([q,n,r,img,st])=>`<figure class="t" style="margin:0"><em>${esc(st)}</em><q>${esc(q)}</q><figcaption class="who"><img src="https://www.sopnotec.com/assets/img/${img}.webp" alt="" loading="lazy"><span><b>${esc(n)}</b><span>${esc(r)}</span></span></figcaption></figure>`).join("");
 $("svc").innerHTML=S.map(([n,s])=>`<a href="https://www.sopnotec.com/service-${s}">${esc(n)}</a>`).join("");
 
 const soc=Object.entries(CONFIG.social).filter(([,u])=>u);
