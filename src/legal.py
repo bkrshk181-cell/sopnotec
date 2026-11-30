@@ -4,7 +4,6 @@
 from data import SITE
 
 N = SITE["legal_name"]
-ADDR = SITE["reg_address"]
 EM = f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>'
 INTL = ", ".join(f'<a href="tel:{p[1]}">{p[0]}</a> ({p[2]})' for p in (SITE["phone1"], SITE["phone2"], SITE["phone3"]))
 UPDATED = "30 November 2026"
@@ -14,15 +13,13 @@ def ul(*items):
 
 COMPANY = (f"<p><b>{N}</b> (&ldquo;SopnoTec&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is a single member private limited company "
            f"incorporated in Pakistan with the Securities and Exchange Commission of Pakistan (SECP).</p>"
-           + ul(f"Registered office and business address: {ADDR}",
-                f"SECP Corporate Unique Identification No. (CUIN): {SITE['cuin']}",
+           + ul(f"SECP Corporate Unique Identification No. (CUIN): {SITE['cuin']}",
                 f"National Tax Number (NTN): {SITE['ntn']}",
                 f"Email: {EM}", f"Phone: {INTL}"))
 
 CONTACT_LIST = ul(f"Email: {EM} (please put &ldquo;Complaint&rdquo; or &ldquo;Refund&rdquo; in the subject line)",
                   f"Phone: {INTL}",
                   'Contact form: <a href="/contact">sopnotec.com/contact</a>',
-                  f"Post or in person: {ADDR}",
                   f"Business hours: {SITE['hours']}")
 
 LEGAL = [
@@ -62,7 +59,7 @@ LEGAL = [
    ("Suspension and termination", "<p>Either party may end an engagement as described in our cancellation policy. We may suspend services if payment is overdue or if a service would be used for anything unlawful.</p>"),
    ("Governing law", "<p>These terms are governed by the laws of the Islamic Republic of Pakistan. Any dispute that cannot be resolved through our complaint process is subject to the exclusive jurisdiction of the courts at Lahore.</p>"),
    ("Changes to these terms", f"<p>We may update these terms from time to time. The version published on this page applies to new orders from the date shown below. Last updated: {UPDATED}.</p>"),
-   ("Contact", f"<p>{N}, {ADDR}. Email {EM}. Phone {INTL}.</p>"),
+   ("Contact", f"<p>{N}. Email {EM}. Phone {INTL}.</p>"),
   ]),
 
  dict(slug="refund-policy", short="Refund & Return Policy", icon="shield",
