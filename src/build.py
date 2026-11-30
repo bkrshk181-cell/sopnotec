@@ -54,7 +54,7 @@ def footer():
     return f'''
 <div class="fcta"><div class="wrap"><div class="in rv s">
   <div><small>Call to action</small><h3>Ready to collaborate with us?</h3></div>
-  <a class="ph" href="tel:{SITE['phone1'][1]}"><span class="ic">{ic('phone')}</span><span><small>Phone</small><b>{SITE['phone1'][0]}</b></span></a>
+  <a class="ph" href="tel:{SITE['phone2'][1]}"><span class="ic">{ic('phone')}</span><span><small>Phone · USA</small><b>{SITE['phone2'][0]}</b></span></a>
   <a href="/contact" class="btn">Contact us {ARROW}</a>
 </div></div></div>
 <footer><div class="wrap">
