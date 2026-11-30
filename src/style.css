@@ -557,3 +557,7 @@ footer p{color:var(--muted);font-size:14px}
 @media (max-width:1020px){.ads-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.ads-grid,.ads-steps{grid-template-columns:1fr}.ads-card{padding:26px 22px}}
 .ts-box{grid-column:1/-1;min-height:0}.ts-box:empty{display:none}
+.legal ul{margin:10px 0 0 20px;color:#c3c6e6}
+.legal li{margin:6px 0}
+.legal p+p,.legal p+ul,.legal ul+p{margin-top:10px}
+.legal a{color:var(--c1)}

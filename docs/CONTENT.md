@@ -9,7 +9,13 @@
 
 - Email: Support@sopnotec.com
 
-- Address: 734 H, Bryan Burlington, NC 27215
+- Phone (Pakistan): +92 305 5256435
+
+- Address (registered office): 234 Topaz Block, Park View City, Lahore, Punjab, Pakistan
+
+- Legal name: SopnoTec (SMC-Private) Limited (CUIN 0363945, NTN K596662)
+
+- Policy pages (Safepay requirement): src/legal.py
 
 
 ## Stats
