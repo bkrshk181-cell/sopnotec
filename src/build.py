@@ -185,6 +185,39 @@ def about_split(checks, cta=("/services","What we offer")):
 <p class="sub">At SopnoTec, we leverage cutting-edge technology and tailored solutions, offering comprehensive IT services, digital innovation, and expert support for unparalleled business growth and success.</p>
 <ul class="checks">{ch}</ul><a href="{cta[0]}" class="btn btn-primary">{cta[1]} {ARROW}</a></div></div>'''
 
+
+# ---------- pricing ----------
+def money(n): return f"${n:,}"
+def plan_cards(svc):
+    tier = SERVICE_TIER[svc["slug"]]
+    out = []
+    for pl in PLANS:
+        price = PRICES[tier][pl["key"]]
+        monthly_h = round(pl["hours"] * 4.33)
+        feats = "".join(f"<li>{ic('check')}{f}</li>" for f in [f"{pl['hours']} hours a week (about {monthly_h} hours a month)"] + PLAN_FEATURES)
+        out.append(f'''<div class="plan{' pop' if pl.get('popular') else ''}" data-plan="{pl['key']}">{'<span class="tag">Most popular</span>' if pl.get('popular') else ''}
+<h4>{pl['name']}</h4><div class="hrs">{pl['hours']} hours / week</div>
+<div class="price"><b data-price>{money(price)}</b><span>USD / month</span></div>
+<div class="rate" data-rate>about ${price / monthly_h:.2f} per hour</div>
+<p>{pl['blurb']}</p><ul>{feats}</ul>
+<a class="btn {'btn-primary' if pl.get('popular') else 'btn-ghost'}" data-buy href="/contact?service={svc['slug']}&amp;plan={pl['key']}#buy">Buy now {ARROW}</a></div>''')
+    return "".join(out)
+def pricing_block(svc=None):
+    """svc=None renders the services-page version with a service picker."""
+    first = svc or SERVICES[0]
+    picker = ""
+    if svc is None:
+        data = {x["slug"]: {"name": x["name"], "p": PRICES[SERVICE_TIER[x["slug"]]]} for x in SERVICES}
+        import json
+        opts = "".join(f'<option value="{x["slug"]}">{e(x["name"])}</option>' for x in SERVICES)
+        picker = f'''<div class="plan-pick rv"><label for="planSvc">Choose a service</label><select id="planSvc">{opts}</select></div>
+<script type="application/json" id="planData">{json.dumps(data)}</script>'''
+    title = "Simple monthly <span class='grad'>plans.</span>" if svc is None else f"{e(svc['name'])} <span class='grad'>pricing.</span>"
+    return f'''<section id="pricing"><div class="wrap"><div class="center" style="margin-bottom:40px"><div class="eyebrow rv">Pricing</div><h2 class="rv">{title}</h2>
+<p class="sub rv" style="margin:14px auto 0">Pick the hours you need each week. Prices are in US dollars, billed monthly in advance. Clients in Pakistan can pay the equivalent in PKR.</p></div>
+{picker}<div class="plans stagger">{plan_cards(first)}</div>
+<p class="plan-note rv">Ad spend, software licences and other third-party costs are not included. See our <a href="/refund-policy">refund</a> and <a href="/shipping-and-cancellation">cancellation</a> policies. Need a custom plan? <a href="/contact">Talk to us</a>.</p></div></section>'''
+
 # ================= PAGES =================
 # HOME
 slides = ""
@@ -258,6 +291,7 @@ services = f'''{phero("Unleashing excellence through our <span class='grad'>spec
 <img src="{img('tech')}" alt="" style="position:absolute;right:-30px;bottom:-40px;width:160px;opacity:.5;animation:spin 30s linear infinite"></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="svc-grid">{svc_img_cards(SERVICES)}</div></div></section>
+{pricing_block()}
 <section class="tight"><div class="wrap center"><div class="eyebrow rv">How we work</div><h2 class="rv" style="margin-bottom:60px">From idea to <span class="grad">results.</span></h2><div class="process stagger">{stp}</div></div></section>
 {stats_block()}{testimonial_block()}{cta_block()}'''
 page("services.html", "Services — SopnoTec", "Customer service, live chat, bookkeeping, CRM, ticketing, cold calling, marketing and WordPress services.", services)
@@ -277,9 +311,10 @@ for idx, s in enumerate(SERVICES):
 <div class="chip" style="left:-20px;bottom:40px"><div class="ic">{ic(s['icon'])}</div><div><b>24/7</b><small>Dedicated support</small></div></div>
 <div class="chip" style="right:-10px;top:30px;animation-delay:-2s"><div class="ic">★</div><div><b data-count="120">0</b><small>Happy clients</small></div></div></div>
 <div class="rv r"><div class="eyebrow">At SopnoTec get</div><h2>{e(s['headline'])}</h2><p class="sub">{e(s['intro'])}</p><ul class="checks">{ch}</ul>
-<a href="/contact?service={s['slug']}" class="btn btn-primary">Contact us {ARROW}</a></div></div></section>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#pricing" class="btn btn-primary">Buy now {ARROW}</a><a href="/contact?service={s['slug']}" class="btn btn-ghost">Contact us {ARROW}</a></div></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="head"><div class="rv"><div class="eyebrow">Uplifting Customer Experiences</div><h2>{e(s['name'])} services <span class="grad">at SopnoTec.</span></h2></div></div>
 <div class="ftabs rv"><div class="ftab-list">{btns}</div><div class="ftab-panel">{panes}<div class="bign">{idx+1:02d}</div></div></div></div></section>
+{pricing_block(s)}
 {pillars_block()}
 {why_block()}
 <section class="tight"><div class="wrap"><div class="banner rv s"><div class="bgimg" data-parallax="0.08" style="background-image:url('{img(pr['img'])}')"></div>
@@ -342,7 +377,7 @@ contact = f'''{phero("Feel free to <span class='grad'>get in touch.</span>", "Wo
 <div class="ci"><span class="ic">{ic('pin')}</span><span><small>Registered office · {SITE['legal_name']}</small><b>{SITE['reg_address']}</b></span></div>
 <div class="ci"><span class="ic">{ic('clock')}</span><span><small>Business hours</small><b>{SITE['hours']}</b></span></div></div>
 <p class="sub" style="margin-top:18px">Have a complaint or refund request? See our <a href="/complaints">complaint handling</a> and <a href="/refund-policy">refund</a> policies.</p></div>
-<form class="cf rv r" action="/api/lead" method="post" novalidate><input type="hidden" name="form" value="contact"><div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="field"><input id="n" name="name" autocomplete="name" maxlength="120" placeholder=" " required><label for="n">Your name</label></div>
+<form id="buy" class="cf rv r" action="/api/lead" method="post" novalidate><input type="hidden" name="form" value="contact"><div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="field"><input id="n" name="name" autocomplete="name" maxlength="120" placeholder=" " required><label for="n">Your name</label></div>
 <div class="field"><input id="em" name="email" type="email" autocomplete="email" maxlength="200" placeholder=" " required><label for="em">Email address</label></div>
 <div class="field"><input id="ph" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder=" "><label for="ph">Phone</label></div>
 <div class="field"><select id="svcsel" name="service" aria-label="Service"><option value="">Choose a service</option>{opts}</select></div>

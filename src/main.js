@@ -87,7 +87,14 @@ $$('form.cf').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!
     .finally(()=>{b.disabled=false;b.innerHTML=bt})}));
 $$('.news').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const b=$('button',f);b.disabled=true;b.textContent='…';
   sendLead(f).then(()=>{b.textContent='Subscribed ✓';f.reset()}).catch(()=>{b.textContent='Try again';b.disabled=false})}));
-const q=new URLSearchParams(location.search).get('service');if(q&&$('#svcsel'))$('#svcsel').value=q;
+const QS=new URLSearchParams(location.search),q=QS.get('service'),qp=QS.get('plan');if(q&&$('#svcsel'))$('#svcsel').value=q;
+// "Buy now" from a pricing card: prefill the contact form with the chosen service + plan
+if(qp&&$('#sj')){const n=$('#svcsel')&&$('#svcsel').selectedOptions[0];const sv=n&&n.value?n.textContent:'SopnoTec service';$('#sj').value=`Buy now: ${sv} - ${qp} hours/week plan`;
+  const m=$('#m');if(m&&!m.value)m.value=`I'd like to start the ${qp} hours/week plan for ${sv}. Please send me the invoice / payment link.`}
+// services page plan picker
+const pd=$('#planData'),ps=$('#planSvc');if(pd&&ps){const D=JSON.parse(pd.textContent),H={'10':43,'20':87,'40':173};
+  ps.onchange=()=>{const d=D[ps.value];$$('.plan').forEach(c=>{const k=c.dataset.plan,p=d.p[k];$('[data-price]',c).textContent='$'+p.toLocaleString('en-US');
+    $('[data-rate]',c).textContent='about $'+(p/H[k]).toFixed(2)+' per hour';$('[data-buy]',c).href=`/contact?service=${ps.value}&plan=${k}#buy`})}}
 $$('#yr').forEach(y=>y.textContent=new Date().getFullYear());
 
 // network canvas

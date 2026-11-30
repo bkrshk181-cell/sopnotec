@@ -254,3 +254,22 @@ TESTIMONIALS = [
   stat=("25%","higher conversions")),
 ]
 HOME_SERVICES = ["cold-caller-call-support","digital-marketing","live-chat-support-specialist","crm-setup-and-customization","accountant-for-bookkeeping-quickbooks","ticketing-desk-creation"]
+
+# Monthly "dedicated hours" plans, billed monthly in advance (USD). Shown on /services and every service page.
+# A month is counted as 4.33 weeks. Tier per service: "standard" (support roles) or "specialist" (skilled roles).
+PLANS = [
+ dict(key="10", name="Starter", hours=10, blurb="A part-time assistant for focused, recurring tasks."),
+ dict(key="20", name="Growth", hours=20, blurb="Half-time support for growing teams.", popular=True),
+ dict(key="40", name="Full-time", hours=40, blurb="A dedicated full-time team member."),
+]
+PRICES = {"standard": {"10": 399, "20": 749, "40": 1399}, "specialist": {"10": 549, "20": 999, "40": 1899}}
+PLAN_FEATURES = ["Dedicated, trained team member", "Works inside your tools and time zone", "Weekly progress report",
+                 "Account manager on WhatsApp &amp; email", "Cancel anytime with 7 days&rsquo; notice"]
+SERVICE_TIER = {
+ "customer-service-representative": "standard", "live-chat-support-specialist": "standard",
+ "cold-caller-call-support": "standard", "social-media-and-linkedin-engagement": "standard",
+ "digital-marketing": "specialist", "meta-and-google-ads-management": "specialist",
+ "accountant-for-bookkeeping-quickbooks": "specialist", "crm-setup-and-customization": "specialist",
+ "ticketing-desk-creation": "specialist", "campaign-management": "specialist", "wordpress-development": "specialist",
+}
+
