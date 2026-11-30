@@ -55,6 +55,18 @@ function looksSpammy(lead) {
   return countLinks(lead.message) >= 3 || /\[(url|link)=/i.test(lead.message);
 }
 
+// Rate limit: max RATE_MAX submissions per IP per RATE_WINDOW on each warm instance.
+// Best effort (serverless instances don't share memory) but it stops a single bot hammering the form.
+const RATE_MAX = 5, RATE_WINDOW = 10 * 60 * 1000;
+const hits = new Map();
+function rateLimited(ip) {
+  const now = Date.now();
+  if (hits.size > 5000) for (const [k, v] of hits) if (now - v[v.length - 1] > RATE_WINDOW) hits.delete(k);
+  const list = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW);
+  list.push(now); hits.set(ip, list);
+  return list.length > RATE_MAX;
+}
+
 const DEFAULT_LEAD_TO = 'abubakar@sopnotec.com, ab@sopnotec.com, support@sopnotec.com';
 
 const LIMITS = { name: 120, email: 200, phone: 40, service: 100, subject: 200, message: 5000, page: 300 };
@@ -141,6 +153,8 @@ module.exports = async function handler(req, res) {
   const ip = oneLine(String(req.headers['x-forwarded-for'] || '').split(',')[0]);
   const drop = (why) => { console.warn('lead: dropped spam (' + why + ')', ip); return res.status(200).json({ ok: true }); };
 
+  if (ip && rateLimited(ip)) return res.status(429).json({ ok: false, error: 'Too many messages from your connection. Please try again in a few minutes or email us directly.' });
+
   // Spam traps: hidden "website" field must be empty; real people take more than ~2s to fill the form.
   if (clean(b.website, 200)) return drop('honeypot');
   if (b.elapsed === undefined || Number(b.elapsed) < 2000) return drop('elapsed');
@@ -188,4 +202,4 @@ module.exports = async function handler(req, res) {
 };
 
 module.exports.buildEmail = buildEmail;
-module.exports._test = { makeToken, checkToken, looksSpammy };
+module.exports._test = { makeToken, checkToken, looksSpammy, rateLimited };

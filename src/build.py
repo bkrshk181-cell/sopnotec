@@ -31,8 +31,8 @@ def header():
 <div id="curtain"><img src="{img('logo')}" alt=""></div>
 <div id="progress"></div><div id="glow"></div>
 <div class="topbar"><div class="wrap">
-  <div class="l"><a href="mailto:{SITE['email']}">{ic('mail')} {SITE['email']}</a><a href="tel:{SITE['phone0'][1]}">{ic('phone')} {SITE['phone0'][0]}</a></div>
-  <div class="r"><span style="display:inline-flex;gap:8px;align-items:center">{ic('pin')} {SITE['address']}</span><a href="/contact">Help</a><a href="/contact">Support</a><a href="/contact#faq">FAQs</a></div>
+  <div class="l"><a href="mailto:{SITE['email']}">{ic('mail')} {SITE['email']}</a><a href="tel:{SITE['phone2'][1]}">{ic('phone')} {SITE['phone2'][0]}</a></div>
+  <div class="r"><span style="display:inline-flex;gap:8px;align-items:center">{ic('shield')} {SITE['legal_name']}</span><a href="/contact">Help</a><a href="/contact">Support</a><a href="/contact#faq">FAQs</a></div>
 </div></div>
 <nav class="main"><div class="wrap">
   <a href="/" class="logo"><img src="{img('logo')}" alt="SopnoTec"></a>
@@ -54,7 +54,7 @@ def footer():
     return f'''
 <div class="fcta"><div class="wrap"><div class="in rv s">
   <div><small>Call to action</small><h3>Ready to collaborate with us?</h3></div>
-  <a class="ph" href="tel:{SITE['phone0'][1]}"><span class="ic">{ic('phone')}</span><span><small>Phone</small><b>{SITE['phone0'][0]}</b></span></a>
+  <a class="ph" href="tel:{SITE['phone2'][1]}"><span class="ic">{ic('phone')}</span><span><small>Phone · USA</small><b>{SITE['phone2'][0]}</b></span></a>
   <a href="/contact" class="btn">Contact us {ARROW}</a>
 </div></div></div>
 <footer><div class="wrap">
@@ -64,7 +64,7 @@ def footer():
       <form class="news" action="/api/lead" method="post"><input type="hidden" name="form" value="newsletter"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="email" name="email" placeholder="Your email" aria-label="Your email" maxlength="200" required><button>Subscribe</button></form></div>
     <div><h5>Links</h5><ul><li><a href="/">Home</a></li><li><a href="/about">About us</a></li><li><a href="/projects">Our projects</a></li><li><a href="/team">Meet our team</a></li><li><a href="/contact">Contact</a></li></ul><h5 style="margin-top:26px">Policies</h5><ul>{legal_links}</ul></div>
     <div><h5>Services</h5><ul>{fs}<li><a href="/services" style="color:var(--c1)">All services →</a></li></ul></div>
-    <div><h5>Contact</h5><ul><li><a href="tel:{SITE['phone0'][1]}">{SITE['phone0'][0]} ({SITE['phone0'][2]})</a></li><li><a href="tel:{SITE['phone1'][1]}">{SITE['phone1'][0]} ({SITE['phone1'][2]})</a></li><li><a href="tel:{SITE['phone2'][1]}">{SITE['phone2'][0]} ({SITE['phone2'][2]})</a></li><li><a href="tel:{SITE['phone3'][1]}">{SITE['phone3'][0]} ({SITE['phone3'][2]})</a></li><li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li><li>{SITE['legal_name']}<br>{SITE['reg_address']}</li></ul></div>
+    <div><h5>Contact</h5><ul><li><a href="tel:{SITE['phone1'][1]}">{SITE['phone1'][0]} ({SITE['phone1'][2]})</a></li><li><a href="tel:{SITE['phone2'][1]}">{SITE['phone2'][0]} ({SITE['phone2'][2]})</a></li><li><a href="tel:{SITE['phone3'][1]}">{SITE['phone3'][0]} ({SITE['phone3'][2]})</a></li><li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li><li>{SITE['legal_name']}</li></ul></div>
   </div>
   <div class="huge">SopnoTec</div>
   <div class="copy"><span>© <span id="yr"></span> {SITE['legal_name']}. All rights reserved.</span><span><a href="/terms-and-conditions">Terms &amp; Conditions</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/refund-policy">Refunds</a> · <a href="/shipping-and-cancellation">Shipping &amp; Cancellation</a> · <a href="/complaints">Complaints</a></span></div>
@@ -185,6 +185,39 @@ def about_split(checks, cta=("/services","What we offer")):
 <p class="sub">At SopnoTec, we leverage cutting-edge technology and tailored solutions, offering comprehensive IT services, digital innovation, and expert support for unparalleled business growth and success.</p>
 <ul class="checks">{ch}</ul><a href="{cta[0]}" class="btn btn-primary">{cta[1]} {ARROW}</a></div></div>'''
 
+
+# ---------- pricing ----------
+def money(n): return f"${n:,}"
+def plan_cards(svc):
+    tier = SERVICE_TIER[svc["slug"]]
+    out = []
+    for pl in PLANS:
+        price = PRICES[tier][pl["key"]]
+        monthly_h = round(pl["hours"] * 4.33)
+        feats = "".join(f"<li>{ic('check')}{f}</li>" for f in [f"{pl['hours']} hours a week (about {monthly_h} hours a month)"] + PLAN_FEATURES)
+        out.append(f'''<div class="plan{' pop' if pl.get('popular') else ''}" data-plan="{pl['key']}">{'<span class="tag">Most popular</span>' if pl.get('popular') else ''}
+<h4>{pl['name']}</h4><div class="hrs">{pl['hours']} hours / week</div>
+<div class="price"><b data-price>{money(price)}</b><span>USD / month</span></div>
+<div class="rate" data-rate>about ${price / monthly_h:.2f} per hour</div>
+<p>{pl['blurb']}</p><ul>{feats}</ul>
+<a class="btn {'btn-primary' if pl.get('popular') else 'btn-ghost'}" data-buy href="/contact?service={svc['slug']}&amp;plan={pl['key']}#buy">Buy now {ARROW}</a></div>''')
+    return "".join(out)
+def pricing_block(svc=None):
+    """svc=None renders the services-page version with a service picker."""
+    first = svc or SERVICES[0]
+    picker = ""
+    if svc is None:
+        data = {x["slug"]: {"name": x["name"], "p": PRICES[SERVICE_TIER[x["slug"]]]} for x in SERVICES}
+        import json
+        opts = "".join(f'<option value="{x["slug"]}">{e(x["name"])}</option>' for x in SERVICES)
+        picker = f'''<div class="plan-pick rv"><label for="planSvc">Choose a service</label><select id="planSvc">{opts}</select></div>
+<script type="application/json" id="planData">{json.dumps(data)}</script>'''
+    title = "Simple monthly <span class='grad'>plans.</span>" if svc is None else f"{e(svc['name'])} <span class='grad'>pricing.</span>"
+    return f'''<section id="pricing"><div class="wrap"><div class="center" style="margin-bottom:40px"><div class="eyebrow rv">Pricing</div><h2 class="rv">{title}</h2>
+<p class="sub rv" style="margin:14px auto 0">Pick the hours you need each week. Prices are in US dollars, billed monthly in advance. Clients in Pakistan can pay the equivalent in PKR.</p></div>
+{picker}<div class="plans stagger">{plan_cards(first)}</div>
+<p class="plan-note rv">Ad spend, software licences and other third-party costs are not included. See our <a href="/refund-policy">refund</a> and <a href="/shipping-and-cancellation">cancellation</a> policies. Need a custom plan? <a href="/contact">Talk to us</a>.</p></div></section>'''
+
 # ================= PAGES =================
 # HOME
 slides = ""
@@ -258,6 +291,7 @@ services = f'''{phero("Unleashing excellence through our <span class='grad'>spec
 <img src="{img('tech')}" alt="" style="position:absolute;right:-30px;bottom:-40px;width:160px;opacity:.5;animation:spin 30s linear infinite"></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="svc-grid">{svc_img_cards(SERVICES)}</div></div></section>
+{pricing_block()}
 <section class="tight"><div class="wrap center"><div class="eyebrow rv">How we work</div><h2 class="rv" style="margin-bottom:60px">From idea to <span class="grad">results.</span></h2><div class="process stagger">{stp}</div></div></section>
 {stats_block()}{testimonial_block()}{cta_block()}'''
 page("services.html", "Services — SopnoTec", "Customer service, live chat, bookkeeping, CRM, ticketing, cold calling, marketing and WordPress services.", services)
@@ -277,9 +311,10 @@ for idx, s in enumerate(SERVICES):
 <div class="chip" style="left:-20px;bottom:40px"><div class="ic">{ic(s['icon'])}</div><div><b>24/7</b><small>Dedicated support</small></div></div>
 <div class="chip" style="right:-10px;top:30px;animation-delay:-2s"><div class="ic">★</div><div><b data-count="120">0</b><small>Happy clients</small></div></div></div>
 <div class="rv r"><div class="eyebrow">At SopnoTec get</div><h2>{e(s['headline'])}</h2><p class="sub">{e(s['intro'])}</p><ul class="checks">{ch}</ul>
-<a href="/contact?service={s['slug']}" class="btn btn-primary">Contact us {ARROW}</a></div></div></section>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#pricing" class="btn btn-primary">Buy now {ARROW}</a><a href="/contact?service={s['slug']}" class="btn btn-ghost">Contact us {ARROW}</a></div></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="head"><div class="rv"><div class="eyebrow">Uplifting Customer Experiences</div><h2>{e(s['name'])} services <span class="grad">at SopnoTec.</span></h2></div></div>
 <div class="ftabs rv"><div class="ftab-list">{btns}</div><div class="ftab-panel">{panes}<div class="bign">{idx+1:02d}</div></div></div></div></section>
+{pricing_block(s)}
 {pillars_block()}
 {why_block()}
 <section class="tight"><div class="wrap"><div class="banner rv s"><div class="bgimg" data-parallax="0.08" style="background-image:url('{img(pr['img'])}')"></div>
@@ -327,22 +362,21 @@ opts = "".join(f'<option value="{s["slug"]}">{e(s["name"])}</option>' for s in S
 faqs = [("What services does SopnoTec offer?", "Eleven specialties: customer service representatives, live chat support, QuickBooks bookkeeping, CRM setup and customization, ticketing desk creation, cold calling / call support, campaign management, digital marketing, Meta &amp; Google Ads management, social media &amp; LinkedIn engagement, and WordPress development."),
         ("Is the first consultation free?", "Yes — you can receive a free consultation for any kind of IT solution. Just send us a message or call."),
         ("Do you provide support outside business hours?", "Yes. We provide 24/7 support for partners during the process, and our live chat specialists offer round-the-clock assistance."),
-        ("Where are your clients based?", "We are based in Lahore, Pakistan, and work with clients in Pakistan and across the globe. You can reach us on our Pakistan, Ireland, UK and USA numbers."),
+        ("Where are your clients based?", "We are based in Lahore, Pakistan, and work with clients in Pakistan and across the globe. You can reach us by email or on our Ireland, UK and USA numbers."),
         ("Can you work with the tools we already use?", "Yes. We integrate with your existing CRM, email platforms and business tools — including QuickBooks, Shopify, Zapier, JotForm, Trello and Adobe Sign.")]
 fq = "".join(f'<details class="rv"><summary>{q}<span class="pm">+</span></summary><div class="ans">{a}</div></details>' for q, a in faqs)
 contact = f'''{phero("Feel free to <span class='grad'>get in touch.</span>", "World class IT solutions partner of choice. Reach us any time — we'd love to hear about your project.", [("Contact", None)], "s_csr", "mail")}
 <section><div class="wrap contact-grid">
 <div class="rv l"><div class="eyebrow">Contact With Us</div><h2>Let's start a <span class="grad">conversation.</span></h2>
 <div class="cinfo">
-<a href="tel:{SITE['phone0'][1]}"><span class="ic">{ic('phone')}</span><span><small>Call / WhatsApp · {SITE['phone0'][2]}</small><b>{SITE['phone0'][0]}</b></span></a>
 <a href="tel:{SITE['phone1'][1]}"><span class="ic">{ic('phone')}</span><span><small>Call anytime · {SITE['phone1'][2]}</small><b>{SITE['phone1'][0]}</b></span></a>
 <a href="tel:{SITE['phone2'][1]}"><span class="ic">{ic('phone')}</span><span><small>Call anytime · {SITE['phone2'][2]}</small><b>{SITE['phone2'][0]}</b></span></a>
 <a href="tel:{SITE['phone3'][1]}"><span class="ic">{ic('phone')}</span><span><small>Call anytime · {SITE['phone3'][2]}</small><b>{SITE['phone3'][0]}</b></span></a>
 <a href="mailto:{SITE['email']}"><span class="ic">{ic('mail')}</span><span><small>Send email</small><b>{SITE['email']}</b></span></a>
-<div class="ci"><span class="ic">{ic('pin')}</span><span><small>Registered office · {SITE['legal_name']}</small><b>{SITE['reg_address']}</b></span></div>
+<div class="ci"><span class="ic">{ic('shield')}</span><span><small>Company</small><b>{SITE['legal_name']}</b></span></div>
 <div class="ci"><span class="ic">{ic('clock')}</span><span><small>Business hours</small><b>{SITE['hours']}</b></span></div></div>
 <p class="sub" style="margin-top:18px">Have a complaint or refund request? See our <a href="/complaints">complaint handling</a> and <a href="/refund-policy">refund</a> policies.</p></div>
-<form class="cf rv r" action="/api/lead" method="post" novalidate><input type="hidden" name="form" value="contact"><div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="field"><input id="n" name="name" autocomplete="name" maxlength="120" placeholder=" " required><label for="n">Your name</label></div>
+<form id="buy" class="cf rv r" action="/api/lead" method="post" novalidate><input type="hidden" name="form" value="contact"><div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="field"><input id="n" name="name" autocomplete="name" maxlength="120" placeholder=" " required><label for="n">Your name</label></div>
 <div class="field"><input id="em" name="email" type="email" autocomplete="email" maxlength="200" placeholder=" " required><label for="em">Email address</label></div>
 <div class="field"><input id="ph" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder=" "><label for="ph">Phone</label></div>
 <div class="field"><select id="svcsel" name="service" aria-label="Service"><option value="">Choose a service</option>{opts}</select></div>
