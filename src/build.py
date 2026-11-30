@@ -32,7 +32,7 @@ def header():
 <div id="progress"></div><div id="glow"></div>
 <div class="topbar"><div class="wrap">
   <div class="l"><a href="mailto:{SITE['email']}">{ic('mail')} {SITE['email']}</a><a href="tel:{SITE['phone2'][1]}">{ic('phone')} {SITE['phone2'][0]}</a></div>
-  <div class="r"><span style="display:inline-flex;gap:8px;align-items:center">{ic('pin')} {SITE['address']}</span><a href="/contact">Help</a><a href="/contact">Support</a><a href="/contact#faq">FAQs</a></div>
+  <div class="r"><span style="display:inline-flex;gap:8px;align-items:center">{ic('shield')} {SITE['legal_name']}</span><a href="/contact">Help</a><a href="/contact">Support</a><a href="/contact#faq">FAQs</a></div>
 </div></div>
 <nav class="main"><div class="wrap">
   <a href="/" class="logo"><img src="{img('logo')}" alt="SopnoTec"></a>
@@ -64,7 +64,7 @@ def footer():
       <form class="news" action="/api/lead" method="post"><input type="hidden" name="form" value="newsletter"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="email" name="email" placeholder="Your email" aria-label="Your email" maxlength="200" required><button>Subscribe</button></form></div>
     <div><h5>Links</h5><ul><li><a href="/">Home</a></li><li><a href="/about">About us</a></li><li><a href="/projects">Our projects</a></li><li><a href="/team">Meet our team</a></li><li><a href="/contact">Contact</a></li></ul><h5 style="margin-top:26px">Policies</h5><ul>{legal_links}</ul></div>
     <div><h5>Services</h5><ul>{fs}<li><a href="/services" style="color:var(--c1)">All services →</a></li></ul></div>
-    <div><h5>Contact</h5><ul><li><a href="tel:{SITE['phone1'][1]}">{SITE['phone1'][0]} ({SITE['phone1'][2]})</a></li><li><a href="tel:{SITE['phone2'][1]}">{SITE['phone2'][0]} ({SITE['phone2'][2]})</a></li><li><a href="tel:{SITE['phone3'][1]}">{SITE['phone3'][0]} ({SITE['phone3'][2]})</a></li><li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li><li>{SITE['legal_name']}<br>{SITE['reg_address']}</li></ul></div>
+    <div><h5>Contact</h5><ul><li><a href="tel:{SITE['phone1'][1]}">{SITE['phone1'][0]} ({SITE['phone1'][2]})</a></li><li><a href="tel:{SITE['phone2'][1]}">{SITE['phone2'][0]} ({SITE['phone2'][2]})</a></li><li><a href="tel:{SITE['phone3'][1]}">{SITE['phone3'][0]} ({SITE['phone3'][2]})</a></li><li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li><li>{SITE['legal_name']}</li></ul></div>
   </div>
   <div class="huge">SopnoTec</div>
   <div class="copy"><span>© <span id="yr"></span> {SITE['legal_name']}. All rights reserved.</span><span><a href="/terms-and-conditions">Terms &amp; Conditions</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/refund-policy">Refunds</a> · <a href="/shipping-and-cancellation">Shipping &amp; Cancellation</a> · <a href="/complaints">Complaints</a></span></div>
@@ -373,7 +373,7 @@ contact = f'''{phero("Feel free to <span class='grad'>get in touch.</span>", "Wo
 <a href="tel:{SITE['phone2'][1]}"><span class="ic">{ic('phone')}</span><span><small>Call anytime · {SITE['phone2'][2]}</small><b>{SITE['phone2'][0]}</b></span></a>
 <a href="tel:{SITE['phone3'][1]}"><span class="ic">{ic('phone')}</span><span><small>Call anytime · {SITE['phone3'][2]}</small><b>{SITE['phone3'][0]}</b></span></a>
 <a href="mailto:{SITE['email']}"><span class="ic">{ic('mail')}</span><span><small>Send email</small><b>{SITE['email']}</b></span></a>
-<div class="ci"><span class="ic">{ic('pin')}</span><span><small>Registered office · {SITE['legal_name']}</small><b>{SITE['reg_address']}</b></span></div>
+<div class="ci"><span class="ic">{ic('shield')}</span><span><small>Company</small><b>{SITE['legal_name']}</b></span></div>
 <div class="ci"><span class="ic">{ic('clock')}</span><span><small>Business hours</small><b>{SITE['hours']}</b></span></div></div>
 <p class="sub" style="margin-top:18px">Have a complaint or refund request? See our <a href="/complaints">complaint handling</a> and <a href="/refund-policy">refund</a> policies.</p></div>
 <form id="buy" class="cf rv r" action="/api/lead" method="post" novalidate><input type="hidden" name="form" value="contact"><div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="field"><input id="n" name="name" autocomplete="name" maxlength="120" placeholder=" " required><label for="n">Your name</label></div>
