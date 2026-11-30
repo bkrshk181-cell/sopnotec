@@ -6,7 +6,6 @@ from data import SITE
 N = SITE["legal_name"]
 ADDR = SITE["reg_address"]
 EM = f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>'
-PK = f'<a href="tel:{SITE["phone0"][1]}">{SITE["phone0"][0]}</a>'
 INTL = ", ".join(f'<a href="tel:{p[1]}">{p[0]}</a> ({p[2]})' for p in (SITE["phone1"], SITE["phone2"], SITE["phone3"]))
 UPDATED = "30 November 2026"
 
@@ -18,11 +17,10 @@ COMPANY = (f"<p><b>{N}</b> (&ldquo;SopnoTec&rdquo;, &ldquo;we&rdquo;, &ldquo;us&
            + ul(f"Registered office and business address: {ADDR}",
                 f"SECP Corporate Unique Identification No. (CUIN): {SITE['cuin']}",
                 f"National Tax Number (NTN): {SITE['ntn']}",
-                f"Email: {EM}", f"Phone (Pakistan): {PK}", f"International lines: {INTL}"))
+                f"Email: {EM}", f"Phone: {INTL}"))
 
 CONTACT_LIST = ul(f"Email: {EM} (please put &ldquo;Complaint&rdquo; or &ldquo;Refund&rdquo; in the subject line)",
-                  f"Phone / WhatsApp (Pakistan): {PK}",
-                  f"International lines: {INTL}",
+                  f"Phone: {INTL}",
                   'Contact form: <a href="/contact">sopnotec.com/contact</a>',
                   f"Post or in person: {ADDR}",
                   f"Business hours: {SITE['hours']}")
@@ -64,7 +62,7 @@ LEGAL = [
    ("Suspension and termination", "<p>Either party may end an engagement as described in our cancellation policy. We may suspend services if payment is overdue or if a service would be used for anything unlawful.</p>"),
    ("Governing law", "<p>These terms are governed by the laws of the Islamic Republic of Pakistan. Any dispute that cannot be resolved through our complaint process is subject to the exclusive jurisdiction of the courts at Lahore.</p>"),
    ("Changes to these terms", f"<p>We may update these terms from time to time. The version published on this page applies to new orders from the date shown below. Last updated: {UPDATED}.</p>"),
-   ("Contact", f"<p>{N}, {ADDR}. Email {EM}, phone {PK}.</p>"),
+   ("Contact", f"<p>{N}, {ADDR}. Email {EM}. Phone {INTL}.</p>"),
   ]),
 
  dict(slug="refund-policy", short="Refund & Return Policy", icon="shield",
@@ -93,7 +91,7 @@ LEGAL = [
     "Advertising spend already paid to Meta, Google or other ad platforms on your behalf.",
     "Third-party software licences, subscriptions, domains or hosting bought for you at your request.",
     "Services that have been fully delivered and accepted by you.")),
-   ("How to request a refund", f"<p>Email {EM} with the subject &ldquo;Refund&rdquo;, or call {PK}. Please include your name, invoice number, payment date and the reason for your request. "
+   ("How to request a refund", f"<p>Email {EM} with the subject &ldquo;Refund&rdquo;, or call us on any of our numbers ({INTL}). Please include your name, invoice number, payment date and the reason for your request. "
     'Complaints about a refund are handled under our <a href="/complaints">Complaint Handling Policy</a>.</p>'),
   ]),
 
@@ -118,7 +116,7 @@ LEGAL = [
     "<b>Before work starts:</b> cancel at any time for a full refund.",
     "<b>After work starts:</b> cancel at any time; you pay only for the work already delivered and the rest is refunded.",
     "<b>Monthly retainers:</b> give 7 days&rsquo; notice before the next billing date to stop the next cycle.",
-    f"To cancel, email {EM} with the subject &ldquo;Cancel order&rdquo; or call {PK}.")),
+    f"To cancel, email {EM} with the subject &ldquo;Cancel order&rdquo;, or call us on any of our numbers ({INTL}).")),
    ("Cancellation timelines", "<p>We confirm every cancellation request in writing within <b>1 working day</b>. Any refund due is processed within 7 working days of the cancellation being confirmed, "
     'as described in our <a href="/refund-policy">Refund, Return &amp; Exchange Policy</a>.</p>'),
    ("Cancellation by SopnoTec", "<p>If we cannot deliver an order, we will cancel it, tell you the reason by email, and refund any amount paid for undelivered work within 7 working days.</p>"),

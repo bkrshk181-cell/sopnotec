@@ -5,7 +5,6 @@ SITE = dict(
     legal_name="SopnoTec (SMC-Private) Limited",
     cuin="0363945",
     ntn="K596662",
-    phone0=("+92 305 5256435", "+923055256435", "Pakistan"),
     hours="Monday to Saturday, 10:00 AM to 7:00 PM (Pakistan time)",
     phone1=("+353 83 022 2631", "+353830222631", "Ireland"),
     phone2=("+1 636 330 8881", "+16363308881", "USA"),
